@@ -16,12 +16,6 @@
           "type": "title",
           "settings": {}
         },
-        "preorder": {
-          "type": "notice",
-          "settings": {
-            "text": "Will be delivered Dec 1st"
-          }
-        },
         "price": {
           "type": "price",
           "settings": {}
@@ -39,7 +33,11 @@
         },
         "description": {
           "type": "description",
-          "settings": {}
+          "settings": {
+            "collapse": true,
+            "read_more_label": "Read more",
+            "read_less_label": "Read less"
+          }
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -89,7 +87,6 @@
       },
       "block_order": [
         "title",
-        "preorder",
         "price",
         "specs",
         "description",
