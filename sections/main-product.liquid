@@ -124,8 +124,22 @@
               <p class="card__vendor" {{ block.shopify_attributes }}>{{ product.vendor }}</p>
 
             {%- when 'price' -%}
-              <div class="product__price" id="ProductPrice" {{ block.shopify_attributes }}>
-                {% render 'price', variant: current_variant %}
+              <div class="product__price-row" {{ block.shopify_attributes }}>
+                <div class="product__price" id="ProductPrice">
+                  {% render 'price', variant: current_variant %}
+                </div>
+                {%- comment -%}
+                  Shortcut to the back-in-stock email box below. Shown only while
+                  the chosen variant is sold out (global.js keeps it in step).
+                {%- endcomment -%}
+                <a
+                  href="#NotifyMe"
+                  class="button button--secondary product__notify-jump"
+                  data-notify-jump
+                  {% if current_variant == null or current_variant.available %}hidden{% endif %}
+                >
+                  {{ 'products.product.notify.button' | t }}
+                </a>
               </div>
 
             {%- when 'specs' -%}

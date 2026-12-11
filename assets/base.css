@@ -1381,11 +1381,21 @@ textarea.field__input {
   font-weight: 600;
 }
 
+.product__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2rem;
+  margin-bottom: 2.4rem;
+}
+
 .product__price {
   font-family: var(--font-heading);
   font-size: calc(2.6rem * var(--heading-scale));
-  margin-bottom: 2.4rem;
+  margin-bottom: 0;
 }
+
+.product__notify-jump[hidden] { display: none; }
 
 .product__description-wrap {
   margin: 2.4rem 0;
@@ -1454,11 +1464,17 @@ textarea.field__input {
   width: auto;
 }
 
+.notify-me .field__label {
+  font-weight: 700;
+  color: var(--text);
+}
+
 .notify-me__consent {
   margin: 0.6rem 0 0;
   font-size: 1.2rem;
+  font-weight: 700;
   line-height: 1.5;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 /* The wrapper's only child is the <form>, so its gap never reached the Add to
