@@ -1381,11 +1381,21 @@ textarea.field__input {
   font-weight: 600;
 }
 
+.product__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2rem;
+  margin-bottom: 2.4rem;
+}
+
 .product__price {
   font-family: var(--font-heading);
   font-size: calc(2.6rem * var(--heading-scale));
-  margin-bottom: 2.4rem;
+  margin-bottom: 0;
 }
+
+.product__notify-jump[hidden] { display: none; }
 
 .product__description-wrap {
   margin: 2.4rem 0;

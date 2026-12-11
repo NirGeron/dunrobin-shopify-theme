@@ -579,6 +579,21 @@
   /* ---------------------------------------------------------------------
      Back-in-stock sign-ups: also log each one to a Google Sheet
      --------------------------------------------------------------------- */
+  function initNotifyJump() {
+    var jump = document.querySelector('[data-notify-jump]');
+    var box = document.querySelector('[data-notify-me]');
+    if (!jump || !box || jump.hasAttribute('data-jump-bound')) return;
+    jump.setAttribute('data-jump-bound', '');
+
+    jump.addEventListener('click', function (event) {
+      event.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      var email = box.querySelector('input[type="email"]');
+      if (email) email.focus({ preventScroll: true });
+    });
+  }
+
   function initNotifySheet() {
     var box = document.querySelector('[data-notify-me]');
     if (!box) return;
@@ -631,6 +646,9 @@
       if (!box) return;
 
       box.hidden = !variant || variant.available;
+
+      var jump = document.querySelector('[data-notify-jump]');
+      if (jump) jump.hidden = box.hidden;
 
       var variantField = box.querySelector('[data-notify-variant]');
       if (variantField && variant) {
@@ -988,6 +1006,7 @@
     initProductForm();
     initVariantPicker();
     initNotifySheet();
+    initNotifyJump();
     initAgeConfirm();
     initAutoSubmit();
     initShare();
@@ -1009,6 +1028,7 @@
     initArticleBody();
     initVariantPicker();
     initNotifySheet();
+    initNotifyJump();
     initStickyAtc();
     initReadMore();
   });
