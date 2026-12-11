@@ -593,6 +593,25 @@
       return;
     }
 
+    // Shows the back-in-stock sign-up while the chosen variant is sold out,
+    // and tags the sign-up with that variant so the shop knows which to restock.
+    function syncNotifyMe(variant) {
+      var box = document.querySelector('[data-notify-me]');
+      if (!box) return;
+
+      box.hidden = !variant || variant.available;
+
+      var tags = box.querySelector('[data-notify-tags]');
+      if (!tags || !variant) return;
+
+      var base = box.getAttribute('data-tag-base');
+      var list = ['back-in-stock', base];
+      if (variants.length > 1) {
+        list.push(base + '-' + String(variant.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''));
+      }
+      tags.value = list.join(', ');
+    }
+
     picker.addEventListener('change', function () {
       var selected = Array.from(picker.querySelectorAll('.variant-picker__input:checked')).map(function (input) {
         return input.value;
@@ -612,8 +631,11 @@
       if (!match) {
         if (button) button.disabled = true;
         if (label) label.textContent = window.themeStrings.unavailable;
+        syncNotifyMe(null);
         return;
       }
+
+      syncNotifyMe(match);
 
       if (idInput) {
         idInput.value = match.id;
