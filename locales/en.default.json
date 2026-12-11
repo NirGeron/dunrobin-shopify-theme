@@ -75,7 +75,7 @@
         "label": "Email address",
         "button": "Notify me",
         "consent": "We'll email you when it's back in stock. This also adds you to our mailing list, and you can unsubscribe at any time.",
-        "success": "Thank you. Please confirm from the email we've just sent, and we'll let you know when it's back in stock."
+        "success": "Thank you. We've saved your email and we'll let you know when it's back in stock."
       },
       "on_sale": "Sale",
       "view_details": "View details",

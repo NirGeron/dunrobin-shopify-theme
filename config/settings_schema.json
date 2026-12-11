@@ -448,6 +448,13 @@
     ]
   },
   {
+    "name": "Back-in-stock sign-ups",
+    "settings": [
+      { "type": "paragraph", "content": "Back-in-stock email sign-ups are saved as Shopify customers. To also log each one in a Google Sheet, paste the Web app URL of the Apps Script here (steps are in the README). Leave empty to skip the sheet." },
+      { "type": "text", "id": "notify_sheet_url", "label": "Google Sheet web app URL", "info": "Starts with https://script.google.com/macros/s/" }
+    ]
+  },
+  {
     "name": "Google Search Console",
     "settings": [
       {
