@@ -48,6 +48,7 @@
     "social_tiktok_link": "",
     "whatsapp_enabled": false,
     "whatsapp_phone": "+447799887770",
+    "notify_sheet_url": "https://script.google.com/macros/s/AKfycbxJnktZLADDO-ZGSRZxxz8J1TCoU_eh8SDtR9jXdBR07OT1Kp3bxTrNyHXQU1YZVbLrcg/exec",
     "age_gate_note": "",
     "age_gate_frequency": "session",
     "xmas_popup_enabled": true,
