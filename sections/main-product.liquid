@@ -297,6 +297,57 @@
                     {{ form | payment_button }}
                   {%- endif -%}
                 {%- endform -%}
+
+                {%- comment -%}
+                  Back-in-stock sign-up. Only shown while the chosen variant is
+                  sold out (global.js toggles it when the variant changes). It
+                  saves the email as a Shopify customer tagged with the product,
+                  so the shop can filter by tag and email everyone on restock.
+                {%- endcomment -%}
+                {%- assign notify_base = 'back-in-stock-' | append: product.handle -%}
+                {%- assign notify_tags = 'back-in-stock, ' | append: notify_base -%}
+                {%- if product.variants.size > 1 and current_variant != null -%}
+                  {%- assign notify_variant = current_variant.title | handleize -%}
+                  {%- assign notify_tags = notify_tags | append: ', ' | append: notify_base | append: '-' | append: notify_variant -%}
+                {%- endif -%}
+                <div
+                  class="notify-me"
+                  data-notify-me
+                  data-tag-base="{{ notify_base }}"
+                  {% if current_variant == null or current_variant.available %}hidden{% endif %}
+                >
+                  {%- form 'customer', id: 'NotifyMe', class: 'notify-me__form' -%}
+                    <input type="hidden" name="contact[tags]" value="{{ notify_tags }}" data-notify-tags>
+
+                    {%- if form.posted_successfully? -%}
+                      <p class="form__message form__message--success notify-me__message" role="status">
+                        {{ 'products.product.notify.success' | t }}
+                      </p>
+                    {%- else -%}
+                      <label class="field__label" for="NotifyMeEmail-{{ section.id }}">
+                        {{ 'products.product.notify.heading' | t }}
+                      </label>
+                      <div class="notify-me__row">
+                        <input
+                          class="field__input"
+                          type="email"
+                          name="contact[email]"
+                          id="NotifyMeEmail-{{ section.id }}"
+                          placeholder="{{ 'products.product.notify.label' | t }}"
+                          autocomplete="email"
+                          required
+                        >
+                        <button type="submit" class="button button--secondary">
+                          {{ 'products.product.notify.button' | t }}
+                        </button>
+                      </div>
+                      {%- if form.errors -%}
+                        <p class="form__message form__message--error">{{ form.errors.messages.email }}</p>
+                      {%- endif -%}
+                      <p class="notify-me__consent">{{ 'products.product.notify.consent' | t }}</p>
+                    {%- endif -%}
+                  {%- endform -%}
+                </div>
               </div>
 
             {%- when 'shipping_note' -%}

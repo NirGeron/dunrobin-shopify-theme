@@ -1433,6 +1433,34 @@ textarea.field__input {
   margin: 2.4rem 0;
 }
 
+/* Back-in-stock sign-up, shown under a sold-out Add to bag button. */
+.notify-me[hidden] { display: none; }
+
+.notify-me__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.notify-me__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.2rem;
+}
+
+.notify-me__row .field__input {
+  flex: 1 1 18rem;
+  width: auto;
+}
+
+.notify-me__consent {
+  margin: 0.6rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 /* The wrapper's only child is the <form>, so its gap never reached the Add to
    bag and dynamic-checkout buttons, which sat flush. The form needs its own. */
 .product-form {

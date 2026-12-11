@@ -70,6 +70,13 @@
       "added": "Added to bag",
       "sold_out": "Sold out",
       "unavailable": "Unavailable",
+      "notify": {
+        "heading": "Email me when it's back",
+        "label": "Email address",
+        "button": "Notify me",
+        "consent": "We'll email you when it's back in stock. This also adds you to our mailing list, and you can unsubscribe at any time.",
+        "success": "Thank you. Please confirm from the email we've just sent, and we'll let you know when it's back in stock."
+      },
       "on_sale": "Sale",
       "view_details": "View details",
       "from_price_html": "From {{ price }}",
