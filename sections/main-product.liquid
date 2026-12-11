@@ -314,10 +314,14 @@
                   class="notify-me"
                   data-notify-me
                   data-tag-base="{{ notify_base }}"
+                  data-sheet-url="{{ settings.notify_sheet_url | strip | escape }}"
                   {% if current_variant == null or current_variant.available %}hidden{% endif %}
                 >
                   {%- form 'customer', id: 'NotifyMe', class: 'notify-me__form' -%}
                     <input type="hidden" name="contact[tags]" value="{{ notify_tags }}" data-notify-tags>
+                    {%- comment -%} No name, so these are not posted to Shopify; global.js sends them to the sign-up sheet. {%- endcomment -%}
+                    <input type="hidden" value="{{ product.title | escape }}" data-notify-product>
+                    <input type="hidden" value="{%- if product.variants.size > 1 and current_variant != null -%}{{ current_variant.title | escape }}{%- endif -%}" data-notify-variant>
 
                     {%- if form.posted_successfully? -%}
                       <p class="form__message form__message--success notify-me__message" role="status">

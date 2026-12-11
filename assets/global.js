@@ -577,6 +577,37 @@
   }
 
   /* ---------------------------------------------------------------------
+     Back-in-stock sign-ups: also log each one to a Google Sheet
+     --------------------------------------------------------------------- */
+  function initNotifySheet() {
+    var box = document.querySelector('[data-notify-me]');
+    if (!box) return;
+
+    var url = box.getAttribute('data-sheet-url');
+    var form = box.querySelector('form');
+    if (!url || !form || form.hasAttribute('data-sheet-bound')) return;
+    form.setAttribute('data-sheet-bound', '');
+
+    form.addEventListener('submit', function () {
+      var email = form.querySelector('input[type="email"]');
+      var product = form.querySelector('[data-notify-product]');
+      var variant = form.querySelector('[data-notify-variant]');
+      if (!email || !email.value) return;
+
+      var body = new URLSearchParams();
+      body.append('email', email.value);
+      body.append('product', product ? product.value : '');
+      body.append('variant', variant ? variant.value : '');
+      body.append('url', window.location.href.split('#')[0]);
+
+      // Fire and forget: never block or break the Shopify sign-up if this fails.
+      try {
+        fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {});
+      } catch (e) {}
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      Variant picker
      --------------------------------------------------------------------- */
   function initVariantPicker() {
@@ -600,6 +631,11 @@
       if (!box) return;
 
       box.hidden = !variant || variant.available;
+
+      var variantField = box.querySelector('[data-notify-variant]');
+      if (variantField && variant) {
+        variantField.value = variants.length > 1 ? variant.title : '';
+      }
 
       var tags = box.querySelector('[data-notify-tags]');
       if (!tags || !variant) return;
@@ -951,6 +987,7 @@
     initCart();
     initProductForm();
     initVariantPicker();
+    initNotifySheet();
     initAgeConfirm();
     initAutoSubmit();
     initShare();
@@ -971,6 +1008,7 @@
     initReveal();
     initArticleBody();
     initVariantPicker();
+    initNotifySheet();
     initStickyAtc();
     initReadMore();
   });

@@ -178,3 +178,43 @@ git config core.hooksPath .githooks   # already set in this clone
 ```
 
 Bypass once with `git commit --no-verify`.
+
+## Back-in-stock sign-up sheet
+
+Sold-out products show an "Email me when it's back" form. Each sign-up is saved
+as a Shopify customer tagged `back-in-stock` and `back-in-stock-<handle>`, and,
+when a sheet is connected, also added as a row (timestamp, email, product,
+variant, page link) to a Google Sheet.
+
+To connect the sheet:
+
+1. Open the sheet, then **Extensions > Apps Script**, replace the contents with
+   the script below, and save.
+2. **Deploy > New deployment > Web app**. Execute as **Me**, who has access
+   **Anyone**. Deploy and authorise when asked.
+3. Copy the **Web app URL**, then paste it in the theme editor under
+   **Theme settings > Back-in-stock sign-ups**.
+
+```js
+function doPost(e) {
+  var p = (e && e.parameter) || {};
+  var email = String(p.email || '').trim().slice(0, 254);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return ContentService.createTextOutput('invalid');
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheets()[0];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Timestamp', 'Email', 'Product', 'Variant', 'Page']);
+  }
+  sheet.appendRow([
+    Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm:ss'),
+    email,
+    String(p.product || '').slice(0, 200),
+    String(p.variant || '').slice(0, 200),
+    String(p.url || '').slice(0, 500)
+  ]);
+  return ContentService.createTextOutput('ok');
+}
+```
+
+After editing the script, use **Deploy > Manage deployments > Edit > New
+version** so the URL keeps working.
