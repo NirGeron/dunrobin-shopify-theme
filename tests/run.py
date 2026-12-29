@@ -295,6 +295,14 @@ def test_structure():
             check(f'{label}: conditionals use only Liquid operators',
                   not bad_ops, '; '.join(bad_ops))
 
+            # A brace inside {{ ... }}, even in quotes, ends the tag early.
+            # Shopify then refuses the file and keeps the old one, silently on
+            # a GitHub sync. Do the replacing in an assign instead.
+            braced = [' '.join(m.group(0).split())[:80]
+                      for m in re.finditer(r'\{\{(?:(?!\}\}).)*?[{}](?!\})(?:(?!\}\}).)*\}\}', src, re.S)
+                      if re.search(r'[{}]', m.group(0)[2:-2])]
+            check(f'{label}: no braces inside an output tag', not braced, '; '.join(braced[:3]))
+
     # Every <img> in Liquid must declare width and height, or the page shifts
     # as images load. Placeholder SVGs and app blocks are exempt.
     for sub in ('sections', 'snippets', 'layout'):

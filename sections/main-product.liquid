@@ -7,6 +7,8 @@
   #   {units}  UK units in that bottle, from its size and the strength (the
   #            value ending in % in the specification bar)
   # A row whose number cannot be worked out is left out rather than guessed.
+  # Fill them in with assign, as here: a brace inside an output tag ends the
+  # tag early, and Shopify then refuses the whole file.
   assign bottle_size = ''
   assign bottle_cl = 0
   assign title_words = product.title | split: ' '
@@ -202,11 +204,13 @@
                     elsif spec_value contains '{units}' and bottle_units == ''
                       assign spec_label = ''
                     endif
+
+                    assign spec_value = spec_value | replace: '{size}', bottle_size | replace: '{units}', bottle_units
                   -%}
                   {%- if spec_label != blank -%}
                     <div class="spec-bar__item">
                       <span class="spec-bar__label">{{ spec_label }}</span>
-                      <span class="spec-bar__value">{{ spec_value | replace: '{size}', bottle_size | replace: '{units}', bottle_units }}</span>
+                      <span class="spec-bar__value">{{ spec_value }}</span>
                     </div>
                   {%- endif -%}
                 {%- endfor -%}
@@ -462,11 +466,13 @@
                     elsif row_value contains '{units}' and bottle_units == ''
                       assign row_label = ''
                     endif
+
+                    assign row_value = row_value | replace: '{size}', bottle_size | replace: '{units}', bottle_units
                   -%}
                   {%- if row_label != blank -%}
                     <div style="display:flex;justify-content:space-between;gap:1.6rem;padding:1rem 0">
                       <span class="field__label">{{ row_label }}</span>
-                      <span style="font-size:1.4rem">{{ row_value | replace: '{size}', bottle_size | replace: '{units}', bottle_units }}</span>
+                      <span style="font-size:1.4rem">{{ row_value }}</span>
                     </div>
                   {%- endif -%}
                 {%- endfor -%}
