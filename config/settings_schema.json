@@ -157,10 +157,10 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "/100em",
+        "unit": "%",
         "label": "Letter spacing",
         "default": 20,
-        "info": "Wide tracking matches the HIGHLAND DISTILLERY lockup."
+        "info": "As a share of the text size. Wide tracking matches the HIGHLAND DISTILLERY lockup."
       }
     ]
   },
@@ -355,7 +355,7 @@
         "type": "url",
         "id": "age_gate_decline_url",
         "label": "Decline redirects to",
-        "default": "https://www.google.com/"
+        "info": "Goes to Google when empty."
       },
       {
         "type": "range",
