@@ -112,9 +112,12 @@ python3 tests/run.py          # adds Shopify theme check
   Confirmed broken in the live HTML: `--brand-rgb` is `, , `, and fonts load from
   Google Fonts because `font_picker` values are bare strings. The Theme settings
   panel is probably empty and uploaded logos/favicons cannot be picked, so change
-  settings through `settings_data.json`. Unconfirmed suspect: the `/100em` unit on
-  `label_letter_spacing`, as range units are meant to be very short. Theme check and
-  the tests both pass it.
+  settings through `settings_data.json`. PR 50 (29 Dec)
+  removed two likely causes (a `url` default of google.com, which Shopify's docs do
+  not allow, and an `/100em` range unit) and added tests for both, but the live file
+  was still `[]` minutes after merging, so the real cause is not known. Shopify's
+  own error is in Online Store > Themes > the theme card > View logs. To check, query
+  the file's `size` with Admin GraphQL: 3 bytes means still rejected.
 - The gift-set template shows "9 UK units" and "Chocolates 9" on every product using
   it, which is wrong for 70cl sets, chocolate-only boxes and gift tubes.
 - The product FAQ says the shop is open 10 to 5 "between April and October", which
