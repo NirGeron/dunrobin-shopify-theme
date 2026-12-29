@@ -1,5 +1,46 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
+
+  # Several products share a template, so the specification bar and the detail
+  # rows can say {size} and {units} instead of a fixed number.
+  #   {size}   the bottle size in the product title, e.g. 20cl
+  #   {units}  UK units in that bottle, from its size and the strength (the
+  #            value ending in % in the specification bar)
+  # A row whose number cannot be worked out is left out rather than guessed.
+  # Fill them in with assign, as here: a brace inside an output tag ends the
+  # tag early, and Shopify then refuses the whole file.
+  assign bottle_size = ''
+  assign bottle_cl = 0
+  assign title_words = product.title | split: ' '
+  for word in title_words
+    assign word_end = word | slice: -2, 2
+    assign word_number = word | remove: 'cl' | plus: 0
+    if word_end == 'cl' and word_number > 0
+      assign bottle_size = word
+      assign bottle_cl = word_number
+    endif
+  endfor
+
+  assign bottle_abv = 0
+  for block in section.blocks
+    if block.type == 'specs'
+      assign spec_values = block.settings.value_1 | append: ' ' | append: block.settings.value_2 | append: ' ' | append: block.settings.value_3 | split: ' '
+      for word in spec_values
+        if word contains '%'
+          assign bottle_abv = word | remove: '%' | plus: 0
+        endif
+      endfor
+    endif
+  endfor
+
+  assign bottle_units = ''
+  if bottle_cl > 0 and bottle_abv > 0
+    assign bottle_units = bottle_cl | times: bottle_abv | divided_by: 100.0 | round: 1 | append: ''
+    assign units_end = bottle_units | slice: -2, 2
+    if units_end == '.0'
+      assign bottle_units = bottle_units | remove: '.0'
+    endif
+  endif
 -%}
 
 <div class="section-padding" style="--padding-top:{{ section.settings.padding_top }}px;--padding-bottom:{{ section.settings.padding_bottom }}px">
@@ -144,24 +185,35 @@
 
             {%- when 'specs' -%}
               <div class="spec-bar" style="margin-bottom:2.4rem" {{ block.shopify_attributes }}>
-                {%- if block.settings.label_1 != blank -%}
-                  <div class="spec-bar__item">
-                    <span class="spec-bar__label">{{ block.settings.label_1 }}</span>
-                    <span class="spec-bar__value">{{ block.settings.value_1 }}</span>
-                  </div>
-                {%- endif -%}
-                {%- if block.settings.label_2 != blank -%}
-                  <div class="spec-bar__item">
-                    <span class="spec-bar__label">{{ block.settings.label_2 }}</span>
-                    <span class="spec-bar__value">{{ block.settings.value_2 }}</span>
-                  </div>
-                {%- endif -%}
-                {%- if block.settings.label_3 != blank -%}
-                  <div class="spec-bar__item">
-                    <span class="spec-bar__label">{{ block.settings.label_3 }}</span>
-                    <span class="spec-bar__value">{{ block.settings.value_3 }}</span>
-                  </div>
-                {%- endif -%}
+                {%- for i in (1..3) -%}
+                  {%- liquid
+                    case i
+                      when 1
+                        assign spec_label = block.settings.label_1
+                        assign spec_value = block.settings.value_1
+                      when 2
+                        assign spec_label = block.settings.label_2
+                        assign spec_value = block.settings.value_2
+                      when 3
+                        assign spec_label = block.settings.label_3
+                        assign spec_value = block.settings.value_3
+                    endcase
+
+                    if spec_value contains '{size}' and bottle_size == ''
+                      assign spec_label = ''
+                    elsif spec_value contains '{units}' and bottle_units == ''
+                      assign spec_label = ''
+                    endif
+
+                    assign spec_value = spec_value | replace: '{size}', bottle_size | replace: '{units}', bottle_units
+                  -%}
+                  {%- if spec_label != blank -%}
+                    <div class="spec-bar__item">
+                      <span class="spec-bar__label">{{ spec_label }}</span>
+                      <span class="spec-bar__value">{{ spec_value }}</span>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
               </div>
 
             {%- when 'description' -%}
@@ -408,6 +460,14 @@
                         assign row_label = block.settings.label_4
                         assign row_value = block.settings.value_4
                     endcase
+
+                    if row_value contains '{size}' and bottle_size == ''
+                      assign row_label = ''
+                    elsif row_value contains '{units}' and bottle_units == ''
+                      assign row_label = ''
+                    endif
+
+                    assign row_value = row_value | replace: '{size}', bottle_size | replace: '{units}', bottle_units
                   -%}
                   {%- if row_label != blank -%}
                     <div style="display:flex;justify-content:space-between;gap:1.6rem;padding:1rem 0">

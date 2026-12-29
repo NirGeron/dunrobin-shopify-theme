@@ -223,6 +223,27 @@ def test_structure():
             check(f'{layout}: font_face on "{var}" is inside a <style>',
                   before.rfind('<style') > before.rfind('</style>'))
 
+    # {size} and {units} are worked out per product in main-product.liquid. If a
+    # Shopify sync ever puts back an older section, they would print as typed.
+    product_src = open(rel('sections/main-product.liquid')).read()
+    handled = {t for t in ('{size}', '{units}') if product_src.count("replace: '" + t + "'") >= 2}
+    for tpl in sorted(f for f in os.listdir(rel('templates')) if f.startswith('product')):
+        blocks = load_json(rel('templates', tpl))['sections']['main']['blocks'].values()
+        rows = [str(v) for b in blocks if b['type'] in ('specs', 'detail_rows')
+                for v in b.get('settings', {}).values()]
+        used = {t for v in rows for t in re.findall(r'\{\w+\}', v)}
+        check(f'{tpl}: placeholders are filled in by the product section',
+              used <= handled, str(sorted(used - handled)))
+        if tpl in ('product.gift-set.json', 'product.gift-tube.json'):
+            fixed = [v for v in rows if re.search(r'\d\s*(cl\b|UK units)', v)]
+            check(f'{tpl}: no fixed bottle size or units, as products share it',
+                  not fixed, str(fixed))
+        for b in blocks:
+            if b['type'] == 'accordion':
+                st = b['settings']
+                check(f'{tpl}: row "{st.get("heading")}" opens onto something',
+                      bool(st.get('content') or st.get('page')))
+
     # Referenced snippets, assets and translation keys must exist.
     snippets = {f[:-7] for f in os.listdir(rel('snippets'))}
     assets = set(os.listdir(rel('assets')))
@@ -273,6 +294,14 @@ def test_structure():
                         bad_ops.append(f'{bad} in "{" ".join(tag.split())[:60]}"')
             check(f'{label}: conditionals use only Liquid operators',
                   not bad_ops, '; '.join(bad_ops))
+
+            # A brace inside {{ ... }}, even in quotes, ends the tag early.
+            # Shopify then refuses the file and keeps the old one, silently on
+            # a GitHub sync. Do the replacing in an assign instead.
+            braced = [' '.join(m.group(0).split())[:80]
+                      for m in re.finditer(r'\{\{(?:(?!\}\}).)*?[{}](?!\})(?:(?!\}\}).)*\}\}', src, re.S)
+                      if re.search(r'[{}]', m.group(0)[2:-2])]
+            check(f'{label}: no braces inside an output tag', not braced, '; '.join(braced[:3]))
 
     # Every <img> in Liquid must declare width and height, or the page shifts
     # as images load. Placeholder SVGs and app blocks are exempt.
