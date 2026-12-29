@@ -33,7 +33,9 @@ in the Shopify theme editor. Voice: British English, "Add to bag", "Your bag".
   `dunrobinhighlanddistillery.com` (allowed on the Default environment, Dec 2026).
 
 - **Shopify rejects invalid files silently on sync**: GitHub shows nothing and the old
-  file stays live. To get the error, send the file as TEXT with `themeFilesUpsert` to an
+  file stays live. `settings_schema.json` was refused this way from 12 Aug to 29 Dec 2026
+  because `theme_name` was over 25 characters, so settings features built in that time
+  were never seen working in the editor. To get the error, send the file as TEXT with `themeFilesUpsert` to an
   unpublished copy (ask first). Sending it as a URL hides the error.
 
 ## Who owns which files
@@ -114,13 +116,8 @@ python3 tests/run.py          # adds Shopify theme check
 
 ## Open items (as of 29 Dec 2026; re-check before relying on them)
 
-- **Live settings file**: from 12 Aug to at least 29 Dec 2026 the live
-  `config/settings_schema.json` was `[]`, because `theme_name` and `theme_author` were
-  over Shopify's 25-character limit. PR 51 shortens them and moves
-  the `font_face` calls inside `<style>` (otherwise the CSS prints as text on every page
-  once the file is accepted). Check that it is merged and the live file is about 13 KB. While it is `[]`, the Theme settings panel is
-  empty, `color.red` is blank and fonts fall back to Google Fonts. An unpublished
-  theme called "TEST settings file - safe to delete" was made for this; delete it.
+- An unpublished theme called "TEST settings file - safe to delete" was made while
+  fixing the settings file (PR 51). It can only be deleted in the Shopify admin.
 - The gift-set template shows "9 UK units" and "Chocolates 9" on every product using
   it, which is wrong for 70cl sets, chocolate-only boxes and gift tubes.
 - The product FAQ says the shop is open 10 to 5 "between April and October", which
