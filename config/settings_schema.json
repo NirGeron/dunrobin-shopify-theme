@@ -370,36 +370,36 @@
     ]
   },
   {
-    "name": "Christmas popup",
+    "name": "Collection popup",
     "settings": [
       {
         "type": "paragraph",
-        "content": "A picture that opens over the site after the age gate. Each visitor sees it once, then it stays away for the time chosen below. Turn it off when the season ends."
+        "content": "A picture that opens over the site after the age gate. Each visitor sees it once, then it stays away for the time chosen below."
       },
       {
         "type": "checkbox",
         "id": "xmas_popup_enabled",
-        "label": "Show the Christmas popup",
+        "label": "Show the popup",
         "default": true
       },
       {
         "type": "image_picker",
         "id": "xmas_popup_image",
         "label": "Image",
-        "info": "Portrait, 3:4 (1200 x 1600 px works well). Defaults to the built-in Christmas gifts artwork."
+        "info": "Portrait, 3:4 (1200 x 1600 px works well). Defaults to the built-in collection artwork."
       },
       {
         "type": "text",
         "id": "xmas_popup_alt",
         "label": "Image description",
-        "default": "Christmas gifts from the Highlands: Dunrobin Gin and handmade chocolates",
+        "default": "From the Highlands: discover our collection. Gin, gift sets and handmade chocolates",
         "info": "Read aloud by screen readers. Match any words on the picture."
       },
       {
         "type": "text",
         "id": "xmas_popup_cta",
         "label": "Button label",
-        "default": "Shop the gifts"
+        "default": "Shop the collection"
       },
       {
         "type": "url",
