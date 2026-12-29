@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "preorder": {
+          "type": "notice",
+          "settings": {
+            "text": "Coming soon"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "specs": {
+          "type": "specs",
+          "settings": {
+            "label_1": "Chocolates",
+            "value_1": "9",
+            "label_2": "Origin",
+            "value_2": "Golspie",
+            "label_3": "",
+            "value_3": ""
+          }
+        },
+        "summary": {
+          "type": "description",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "quantity": {
+          "type": "quantity",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "preorder",
+        "price",
+        "specs",
+        "summary",
+        "variant_picker",
+        "quantity",
+        "buy_buttons"
+      ],
+      "settings": {
+        "media_layout": "gallery",
+        "media_ratio": "adapt",
+        "sticky_info": true,
+        "padding_top": 64,
+        "padding_bottom": 96
+      }
+    },
+    "faq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "delivery": {
+          "type": "item",
+          "settings": {
+            "heading": "How is it delivered?",
+            "content": "<p>Delivery is by tracked UK Royal Mail 48-hour service, and an adult must sign for the parcel on arrival. We do not deliver outside the UK at the moment. We will update this page and our social media as delivery options develop.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "delivery"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Questions",
+        "heading_alignment": "center",
+        "narrow": true,
+        "color_scheme": "alt",
+        "padding_top": 64,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

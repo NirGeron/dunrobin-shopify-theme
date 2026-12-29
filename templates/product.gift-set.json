@@ -31,8 +31,8 @@
           "settings": {
             "label_1": "ABV",
             "value_1": "45%",
-            "label_2": "",
-            "value_2": "",
+            "label_2": "Bottle",
+            "value_2": "{size}",
             "label_3": "Chocolates",
             "value_3": "9"
           }
@@ -53,15 +53,6 @@
           "type": "buy_buttons",
           "settings": {
             "show_dynamic_checkout": false
-          }
-        },
-        "chocolates": {
-          "type": "accordion",
-          "settings": {
-            "heading": "What's included, flavours & allergens",
-            "content": "",
-            "page": "",
-            "open": false
           }
         },
         "tasting": {
@@ -88,7 +79,7 @@
             "label_1": "Batch number",
             "value_1": "22",
             "label_2": "Units per bottle",
-            "value_2": "9 UK units",
+            "value_2": "{units} UK units",
             "label_3": "",
             "value_3": "",
             "label_4": "",
@@ -105,7 +96,6 @@
         "variant_picker",
         "quantity",
         "buy_buttons",
-        "chocolates",
         "tasting",
         "tasting_notes",
         "details"
