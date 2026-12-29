@@ -217,6 +217,11 @@ def test_structure():
                       re.search(r'\{%-?\s*if\s+' + var + r'\.family', src)
             check(f'{layout}: font_face on "{var}" is guarded', bool(guarded),
                   'font_face errors when the drop is nil')
+            # font_face prints bare CSS. Outside a <style> it shows as text at
+            # the top of every page.
+            before = src[:m.start()]
+            check(f'{layout}: font_face on "{var}" is inside a <style>',
+                  before.rfind('<style') > before.rfind('</style>'))
 
     # Referenced snippets, assets and translation keys must exist.
     snippets = {f[:-7] for f in os.listdir(rel('snippets'))}
