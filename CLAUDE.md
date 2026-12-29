@@ -86,6 +86,8 @@ In the Press page, so do not treat it as a blank default), blog handle `news`.
   customer tagged `back-in-stock` and `back-in-stock-<handle>`, and also posts to a
   Google Apps Script sheet (`notify_sheet_url`). Nothing emails people automatically.
 - **Hero**: a picked photo is never cropped; the band takes the image's ratio.
+- **Shop page pictures** are square and trimmed to fill, by choice: Nir compared this with
+  showing the whole picture (PR 34) on 29 Dec 2026 and kept it.
 - **Blog posts** are pasted from Word; `initArticleBody` cleans them up client-side.
 - **Search Console**: the verification tag in `theme.liquid` must stay.
 
@@ -127,5 +129,3 @@ python3 tests/run.py          # adds Shopify theme check
 - An unpublished theme called "TEST settings file - safe to delete" was made while
   fixing the settings file (PR 51). It can only be deleted in the Shopify admin.
 - The Christmas popup is still enabled and needs turning off after the season.
-- PR 34 (same-height product pictures on the collection page) has been open since
-  26 Oct.
