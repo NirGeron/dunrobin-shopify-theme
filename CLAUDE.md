@@ -106,14 +106,19 @@ python3 tests/run.py          # adds Shopify theme check
   (gitignored, not in the repo) and Chrome at its macOS path, and are counted as
   passes when skipped. So "PASSED" here does not cover layout: say so, and check
   visual changes another way.
+- To check layout from a cloud session, compare the live site with an unpublished copy
+  in Playwright: open `/?preview_theme_id=<id>` once, and the cookie keeps the preview
+  for later pages. Set `dunrobin:age-verified` and `dunrobin:xmas-popup-seen` to `true`
+  in `sessionStorage` to skip the overlays.
 - The pre-commit hook is off in a fresh clone: `git config core.hooksPath .githooks`.
 
 ## Open items (as of 29 Dec 2026; re-check before relying on them)
 
 - **Live settings file**: from 12 Aug to at least 29 Dec 2026 the live
   `config/settings_schema.json` was `[]`, because `theme_name` and `theme_author` were
-  over Shopify's 25-character limit. PR 51 shortens them; check that it is merged and
-  that the live file is about 13 KB. While it is `[]`, the Theme settings panel is
+  over Shopify's 25-character limit. PR 51 shortens them and moves
+  the `font_face` calls inside `<style>` (otherwise the CSS prints as text on every page
+  once the file is accepted). Check that it is merged and the live file is about 13 KB. While it is `[]`, the Theme settings panel is
   empty, `color.red` is blank and fonts fall back to Google Fonts. An unpublished
   theme called "TEST settings file - safe to delete" was made for this; delete it.
 - The gift-set template shows "9 UK units" and "Chocolates 9" on every product using
