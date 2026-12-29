@@ -1,0 +1,124 @@
+# Dunrobin Highland Distillery: Shopify theme
+
+Working memory for Claude sessions. `README.md` has the brand, Search Console and
+sign-up-sheet detail; this file holds what is not obvious from it.
+
+**This repo is public.** Never commit stock figures, unlisted products, customer
+data, personal emails or secrets, here or in commit messages.
+
+## What it is
+
+Custom Online Store 2.0 theme (Liquid, one CSS file, one JS file, no build step) for
+a Scottish gin distillery in Golspie. Store: dunrobinhighlanddistillery.com, GBP, UK
+delivery only. Founders Lizzie and Boban Costin. Nir develops; Lizzie edits content
+in the Shopify theme editor. Voice: British English, "Add to bag", "Your bag".
+
+## Deploying: `main` is the live site
+
+- The published theme is `dunrobin-shopify-theme/main`, synced both ways with GitHub.
+  **Merging to `main` publishes within minutes.** There is no staging theme.
+- Theme editor saves come back as `shopify[bot]` commits on `main`, so fetch `main`
+  before starting and again before merging.
+- Work on a branch and merge by PR. Commit subjects are short, plain and imperative
+  ("Add a Notify me button next to Sold out"), with a body saying why.
+- **A bot sync can revert code.** `07c0c4e` (26 Oct 2026) undid most of `e2d7b42`:
+  the `{size}` placeholder, the `custom.preorder_note` metafield, and the
+  first-paragraph and use-description options are gone. Do not assume a feature
+  exists because a commit added it; read the current file.
+- To check a deploy, compare the theme files' `checksumMd5` (Admin GraphQL,
+  `theme.files`) with local `md5sum`. The theme's own `updatedAt` is not reliable.
+  JSON templates can differ in formatting alone.
+
+- The live site is readable with `curl` if the environment allows
+  `dunrobinhighlanddistillery.com` (allowed on the Default environment, Dec 2026).
+
+## Who owns which files
+
+- `templates/*.json`, `sections/*-group.json` and `config/settings_data.json` are
+  edited by Lizzie in the editor. Make small targeted edits, keep her copy, and keep
+  the `/* auto-generated */` banner (strip it before parsing as JSON).
+- Everything else is code and changes here.
+
+## Where things live
+
+| Thing | Place |
+| --- | --- |
+| All styles | `assets/base.css`, ordered by commented blocks; 1rem = 10px; breakpoints 750px and 990px |
+| All behaviour | `assets/global.js`, one IIFE of `initX()` functions called from `init()`; ones that must survive editor re-renders are also in the `shopify:section:load` handler |
+| CSS variables from settings, titles, meta descriptions, noindex | `layout/theme.liquid` |
+| Product page blocks, sticky bar, back-in-stock form | `sections/main-product.liquid` |
+| JSON-LD | `snippets/structured-data.liquid` (Product markup is in `main-product`) |
+| Interface text | `locales/en.default.json` (tests check every key) |
+| Overlays | `snippets/`: `age-gate`, `christmas-popup`, `cart-drawer`, `shop-now-button`, `whatsapp-button`, `back-to-top` |
+
+Pages: `index`, `collection` (`/collections/all`, "Our Collection"), `product` (the
+70cl bottle), `product.gift-set` (every other product, chocolates and gift tubes
+included), `page.about`, `page.visit`, `page.contact`, and `page` (now the
+In the Press page, so do not treat it as a blank default), blog handle `news`.
+
+## Behaviour to know before changing it
+
+- **Age gate**: once per session, never in the theme editor. The Christmas popup opens
+  only after it is accepted; `?xmas_popup=1` forces the popup.
+- **Christmas popup**: `xmas_popup_link` also drives the floating Shop now button.
+  The headline is baked into `assets/christmas-popup.jpg` (1200x1600).
+- **Shop now and WhatsApp** share one corner; Shop now shows only while WhatsApp is
+  off (it is). Neither appears on the cart page. Tests pin their z-index order.
+- **Cart**: the drawer re-renders by fetching `/cart` and grafting its markup, so
+  changes to cart page markup affect the drawer. Checkout is only on the cart page,
+  behind the 18+ tick box; the drawer links there.
+- **Product page**: the variant picker, sticky bar and notify form mirror the main
+  button and price. The quantity input is tied to the form by id.
+- **Back in stock**: shown when the chosen variant is sold out. Creates a Shopify
+  customer tagged `back-in-stock` and `back-in-stock-<handle>`, and also posts to a
+  Google Apps Script sheet (`notify_sheet_url`). Nothing emails people automatically.
+- **Hero**: a picked photo is never cropped; the band takes the image's ratio.
+- **Blog posts** are pasted from Word; `initArticleBody` cleans them up client-side.
+- **Search Console**: the verification tag in `theme.liquid` must stay.
+
+## Facts to keep consistent
+
+- Gin: 45% ABV, 70cl, 31.5 UK units (20cl is 9). Botanicals: juniper, lemon,
+  coriander, clove, blackcurrant, angelica root, rose-scented pelargonium leaf.
+  Never invent botanicals, tasting notes, awards or dates.
+- Wee Gin Shop: Apr to Sep 10:00-17:00, Oct 10:30-16:30, closed Nov to Mar. Stated on
+  the Visit page and in `structured-data.liquid`; change both.
+- Address and phone: footer and `structured-data.liquid`.
+- Delivery: Royal Mail Tracked 48, UK only, adult signature. Repeated in the product,
+  gift-set, collection and contact templates.
+- Colours: `#1C348F`, `#101C50`, `#123620`. The `#263783` in the `base.css` header
+  comment is out of date. Libre Baskerville throughout.
+
+## Tests
+
+```bash
+python3 tests/run.py --fast   # structure only, instant; run after every change
+python3 tests/run.py          # adds Shopify theme check
+```
+
+- Many checks match exact strings in Liquid, CSS and JS. If one fails after a
+  deliberate change, update the check to the new intent; do not delete it.
+- **Render and browser checks do not run in a cloud clone.** They need `.preview/`
+  (gitignored, not in the repo) and Chrome at its macOS path, and are counted as
+  passes when skipped. So "PASSED" here does not cover layout: say so, and check
+  visual changes another way.
+- The pre-commit hook is off in a fresh clone: `git config core.hooksPath .githooks`.
+
+## Open items (as of 29 Dec 2026; re-check before relying on them)
+
+- **The live `config/settings_schema.json` is `[]`**, unchanged since 12 Aug 2026,
+  while the repo has the full file, so Shopify appears to be rejecting it. Plain
+  values from `settings_data.json` still work (colours, popup, age gate, sheet URL).
+  Confirmed broken in the live HTML: `--brand-rgb` is `, , `, and fonts load from
+  Google Fonts because `font_picker` values are bare strings. The Theme settings
+  panel is probably empty and uploaded logos/favicons cannot be picked, so change
+  settings through `settings_data.json`. Unconfirmed suspect: the `/100em` unit on
+  `label_letter_spacing`, as range units are meant to be very short. Theme check and
+  the tests both pass it.
+- The gift-set template shows "9 UK units" and "Chocolates 9" on every product using
+  it, which is wrong for 70cl sets, chocolate-only boxes and gift tubes.
+- The product FAQ says the shop is open 10 to 5 "between April and October", which
+  contradicts the October hours above.
+- The Christmas popup is still enabled and needs turning off after the season.
+- PR 34 (same-height product pictures on the collection page) has been open since
+  26 Oct.
