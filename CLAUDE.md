@@ -95,7 +95,8 @@ In the Press page, so do not treat it as a blank default), blog handle `news`.
   coriander, clove, blackcurrant, angelica root, rose-scented pelargonium leaf.
   Never invent botanicals, tasting notes, awards or dates.
 - Wee Gin Shop: Apr to Sep 10:00-17:00, Oct 10:30-16:30, closed Nov to Mar. Stated on
-  the Visit page and in `structured-data.liquid`; change both.
+  the Visit page, in the gin page's FAQ and in `structured-data.liquid`; change all
+  three. The blog post about the distillery's story gives hours too (edited in Shopify).
 - Address and phone: footer and `structured-data.liquid`.
 - Delivery: Royal Mail Tracked 48, UK only, adult signature. Repeated in the product,
   gift-set, collection and contact templates.
@@ -125,8 +126,6 @@ python3 tests/run.py          # adds Shopify theme check
 
 - An unpublished theme called "TEST settings file - safe to delete" was made while
   fixing the settings file (PR 51). It can only be deleted in the Shopify admin.
-- The product FAQ says the shop is open 10 to 5 "between April and October", which
-  contradicts the October hours above.
 - The Christmas popup is still enabled and needs turning off after the season.
 - PR 34 (same-height product pictures on the collection page) has been open since
   26 Oct.
