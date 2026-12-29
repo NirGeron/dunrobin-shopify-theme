@@ -32,6 +32,10 @@ in the Shopify theme editor. Voice: British English, "Add to bag", "Your bag".
 - The live site is readable with `curl` if the environment allows
   `dunrobinhighlanddistillery.com` (allowed on the Default environment, Dec 2026).
 
+- **Shopify rejects invalid files silently on sync**: GitHub shows nothing and the old
+  file stays live. To get the error, send the file as TEXT with `themeFilesUpsert` to an
+  unpublished copy (ask first). Sending it as a URL hides the error.
+
 ## Who owns which files
 
 - `templates/*.json`, `sections/*-group.json` and `config/settings_data.json` are
@@ -106,18 +110,12 @@ python3 tests/run.py          # adds Shopify theme check
 
 ## Open items (as of 29 Dec 2026; re-check before relying on them)
 
-- **The live `config/settings_schema.json` is `[]`**, unchanged since 12 Aug 2026,
-  while the repo has the full file, so Shopify appears to be rejecting it. Plain
-  values from `settings_data.json` still work (colours, popup, age gate, sheet URL).
-  Confirmed broken in the live HTML: `--brand-rgb` is `, , `, and fonts load from
-  Google Fonts because `font_picker` values are bare strings. The Theme settings
-  panel is probably empty and uploaded logos/favicons cannot be picked, so change
-  settings through `settings_data.json`. PR 50 (29 Dec)
-  removed two likely causes (a `url` default of google.com, which Shopify's docs do
-  not allow, and an `/100em` range unit) and added tests for both, but the live file
-  was still `[]` minutes after merging, so the real cause is not known. Shopify's
-  own error is in Online Store > Themes > the theme card > View logs. To check, query
-  the file's `size` with Admin GraphQL: 3 bytes means still rejected.
+- **Live settings file**: from 12 Aug to at least 29 Dec 2026 the live
+  `config/settings_schema.json` was `[]`, because `theme_name` and `theme_author` were
+  over Shopify's 25-character limit. PR 51 shortens them; check that it is merged and
+  that the live file is about 13 KB. While it is `[]`, the Theme settings panel is
+  empty, `color.red` is blank and fonts fall back to Google Fonts. An unpublished
+  theme called "TEST settings file - safe to delete" was made for this; delete it.
 - The gift-set template shows "9 UK units" and "Chocolates 9" on every product using
   it, which is wrong for 70cl sets, chocolate-only boxes and gift tubes.
 - The product FAQ says the shop is open 10 to 5 "between April and October", which
