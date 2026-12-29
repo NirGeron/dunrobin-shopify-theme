@@ -236,7 +236,7 @@ def test_structure():
               used <= handled, str(sorted(used - handled)))
         if tpl in ('product.gift-set.json', 'product.gift-tube.json'):
             fixed = [v for v in rows if re.search(r'\d\s*(cl\b|UK units)', v)]
-            check(f'{tpl}: no fixed bottle size or units, as it covers 20cl and 70cl',
+            check(f'{tpl}: no fixed bottle size or units, as products share it',
                   not fixed, str(fixed))
         for b in blocks:
             if b['type'] == 'accordion':

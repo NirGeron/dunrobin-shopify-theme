@@ -1696,7 +1696,14 @@ textarea.field__input {
    so an unusually long value wraps rather than escaping the viewport. */
 @media screen and (max-width: 749px) {
   .spec-bar__item {
-    padding: 1.6rem 0.8rem;
+    padding: 1.6rem 0.4rem;
+  }
+
+  /* "Chocolates" is the longest label, and at the full size and tracking it
+     broke into "Chocolat / es" when three cells share a phone screen. */
+  .spec-bar__label {
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
   }
 
   .spec-bar__value {

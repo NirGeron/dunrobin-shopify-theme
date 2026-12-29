@@ -21,10 +21,14 @@ in the Shopify theme editor. Voice: British English, "Add to bag", "Your bag".
   before starting and again before merging.
 - Work on a branch and merge by PR. Commit subjects are short, plain and imperative
   ("Add a Notify me button next to Sold out"), with a body saying why.
-- **A bot sync can revert code.** `07c0c4e` (26 Oct 2026) undid most of `e2d7b42`:
-  the `{size}` placeholder, the `custom.preorder_note` metafield, and the
-  first-paragraph and use-description options are gone. Do not assume a feature
-  exists because a commit added it; read the current file.
+- **A bot sync can revert code.** `07c0c4e` (26 Oct 2026) undid most of `e2d7b42`: the
+  `custom.preorder_note` metafield and the first-paragraph and use-description options
+  are gone. That commit had `'{size}'` inside `{{ }}`, which Shopify refuses, and the sync
+  then put the old file back. Do not assume a feature exists because a commit added it;
+  read the current file.
+- **Never put a brace inside `{{ }}`**, even in quotes: it ends the tag early and Shopify
+  refuses the file. Do it in an `assign`. Neither theme check nor GitHub reports this;
+  `tests/run.py` does.
 - To check a deploy, compare the theme files' `checksumMd5` (Admin GraphQL,
   `theme.files`) with local `md5sum`. The theme's own `updatedAt` is not reliable.
   JSON templates can differ in formatting alone.
@@ -58,8 +62,8 @@ in the Shopify theme editor. Voice: British English, "Add to bag", "Your bag".
 | Overlays | `snippets/`: `age-gate`, `christmas-popup`, `cart-drawer`, `shop-now-button`, `whatsapp-button`, `back-to-top` |
 
 Pages: `index`, `collection` (`/collections/all`, "Our Collection"), `product` (the
-70cl bottle), `product.gift-set` (every other product, chocolates and gift tubes
-included), `page.about`, `page.visit`, `page.contact`, and `page` (now the
+70cl bottle), `product.gift-set` (gin and chocolates), `product.gift-tube` (a bottle in
+a tube), `product.chocolates` (no gin), `page.about`, `page.visit`, `page.contact`, and `page` (now the
 In the Press page, so do not treat it as a blank default), blog handle `news`.
 
 ## Behaviour to know before changing it
@@ -75,6 +79,9 @@ In the Press page, so do not treat it as a blank default), blog handle `news`.
   behind the 18+ tick box; the drawer links there.
 - **Product page**: the variant picker, sticky bar and notify form mirror the main
   button and price. The quantity input is tied to the form by id.
+- **`{size}` and `{units}`** in the specification bar and detail rows are filled in by
+  `main-product.liquid`: size from the product title, units from size x ABV. A row it
+  cannot work out is hidden, so gin products need the size ("20cl") in the title.
 - **Back in stock**: shown when the chosen variant is sold out. Creates a Shopify
   customer tagged `back-in-stock` and `back-in-stock-<handle>`, and also posts to a
   Google Apps Script sheet (`notify_sheet_url`). Nothing emails people automatically.
@@ -118,8 +125,6 @@ python3 tests/run.py          # adds Shopify theme check
 
 - An unpublished theme called "TEST settings file - safe to delete" was made while
   fixing the settings file (PR 51). It can only be deleted in the Shopify admin.
-- The gift-set template shows "9 UK units" and "Chocolates 9" on every product using
-  it, which is wrong for 70cl sets, chocolate-only boxes and gift tubes.
 - The product FAQ says the shop is open 10 to 5 "between April and October", which
   contradicts the October hours above.
 - The Christmas popup is still enabled and needs turning off after the season.
