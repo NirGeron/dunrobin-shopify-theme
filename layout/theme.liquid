@@ -138,23 +138,6 @@
       assign fallback_stack = "'Libre Baskerville', Georgia, 'Times New Roman', serif"
     -%}
 
-    {%- if heading_font.family -%}
-      {{ heading_font | font_face: font_display: 'swap' }}
-      {%- if heading_font_bold.family -%}
-        {{ heading_font_bold | font_face: font_display: 'swap' }}
-      {%- endif -%}
-    {%- endif -%}
-
-    {%- if body_font.family -%}
-      {{ body_font | font_face: font_display: 'swap' }}
-      {%- if body_font_bold.family -%}
-        {{ body_font_bold | font_face: font_display: 'swap' }}
-      {%- endif -%}
-      {%- if body_font_italic.family -%}
-        {{ body_font_italic | font_face: font_display: 'swap' }}
-      {%- endif -%}
-    {%- endif -%}
-
     {%- unless heading_font.family and body_font.family -%}
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link
@@ -164,6 +147,24 @@
     {%- endunless -%}
 
     <style data-shopify>
+      {%- comment -%} font_face prints bare CSS, so it has to stay inside this tag. {%- endcomment -%}
+      {%- if heading_font.family -%}
+        {{ heading_font | font_face: font_display: 'swap' }}
+        {%- if heading_font_bold.family -%}
+          {{ heading_font_bold | font_face: font_display: 'swap' }}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if body_font.family -%}
+        {{ body_font | font_face: font_display: 'swap' }}
+        {%- if body_font_bold.family -%}
+          {{ body_font_bold | font_face: font_display: 'swap' }}
+        {%- endif -%}
+        {%- if body_font_italic.family -%}
+          {{ body_font_italic | font_face: font_display: 'swap' }}
+        {%- endif -%}
+      {%- endif -%}
+
       :root {
         --brand: {{ settings.color_brand }};
         --brand-dark: {{ settings.color_brand_dark }};

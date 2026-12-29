@@ -193,7 +193,11 @@ def test_structure():
 
     # One setting Shopify rejects makes it drop the whole settings_schema.json:
     # the live theme then keeps its old copy and Theme settings is empty, with no
-    # error on GitHub. Theme check misses both of these.
+    # error on GitHub. Theme check misses all of these.
+    theme_info = load_json(rel('config/settings_schema.json'))[0]
+    for key in ('theme_name', 'theme_author'):
+        check(f'theme_info: {key} is at most 25 characters',
+              0 < len(theme_info.get(key, '')) <= 25, f'got {theme_info.get(key)!r}')
     for g in load_json(rel('config/settings_schema.json')):
         for s in g.get('settings', []):
             if s.get('type') == 'url' and 'default' in s:
@@ -213,6 +217,11 @@ def test_structure():
                       re.search(r'\{%-?\s*if\s+' + var + r'\.family', src)
             check(f'{layout}: font_face on "{var}" is guarded', bool(guarded),
                   'font_face errors when the drop is nil')
+            # font_face prints bare CSS. Outside a <style> it shows as text at
+            # the top of every page.
+            before = src[:m.start()]
+            check(f'{layout}: font_face on "{var}" is inside a <style>',
+                  before.rfind('<style') > before.rfind('</style>'))
 
     # Referenced snippets, assets and translation keys must exist.
     snippets = {f[:-7] for f in os.listdir(rel('snippets'))}
