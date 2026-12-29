@@ -191,6 +191,19 @@ def test_structure():
                       bool(re.fullmatch(r'[a-z0-9_]+_[ni]\d', s.get('default', ''))),
                       f'got {s.get("default")!r}')
 
+    # One setting Shopify rejects makes it drop the whole settings_schema.json:
+    # the live theme then keeps its old copy and Theme settings is empty, with no
+    # error on GitHub. Theme check misses both of these.
+    for g in load_json(rel('config/settings_schema.json')):
+        for s in g.get('settings', []):
+            if s.get('type') == 'url' and 'default' in s:
+                check(f'url setting "{s["id"]}" default is one Shopify accepts',
+                      s['default'] in ('/', '/collections', '/collections/all'),
+                      f'got {s["default"]!r}')
+            if s.get('type') == 'range':
+                check(f'range setting "{s["id"]}" unit is at most 3 characters',
+                      len(s.get('unit', '')) <= 3, f'got {s.get("unit")!r}')
+
     # font_face must never be called on an unguarded variable.
     for layout in ('theme.liquid', 'password.liquid'):
         src = open(rel('layout', layout)).read()
