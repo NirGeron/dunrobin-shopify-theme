@@ -223,6 +223,16 @@ def test_structure():
             check(f'{layout}: font_face on "{var}" is inside a <style>',
                   before.rfind('<style') > before.rfind('</style>'))
 
+    # The Wee Gin Shop shuts earlier in October. Any text giving its hours for
+    # that month has to say so, or the pages contradict each other.
+    for tpl in sorted(f for f in os.listdir(rel('templates')) if f.endswith('.json')):
+        for section in load_json(rel('templates', tpl)).get('sections', {}).values():
+            for b in section.get('blocks', {}).values():
+                text = str(b.get('settings', {}).get('content', ''))
+                if 'October' in text and '5pm' in text:
+                    check(f'{tpl}: October hours are 10:30am to 4:30pm',
+                          '10:30am' in text and '4:30pm' in text, text[:90])
+
     # {size} and {units} are worked out per product in main-product.liquid. If a
     # Shopify sync ever puts back an older section, they would print as typed.
     product_src = open(rel('sections/main-product.liquid')).read()
