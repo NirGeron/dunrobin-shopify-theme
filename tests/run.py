@@ -637,7 +637,7 @@ def test_structure():
     check('shop now: rendered from the layout, after whatsapp and before back to top',
           0 <= wa_at < shop_at < btt_at,
           f'whatsapp {wa_at}, shop now {shop_at}, back-to-top {btt_at}')
-    check('shop now: links to the same page as the Christmas popup',
+    check('shop now: links to the same page as the collection popup',
           'settings.xmas_popup_link' in shop_code and
           'routes.all_products_collection_url' in shop_code)
     check('shop now: has a visible label from the locale file',

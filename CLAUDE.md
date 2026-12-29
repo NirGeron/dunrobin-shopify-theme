@@ -68,10 +68,13 @@ In the Press page, so do not treat it as a blank default), blog handle `news`.
 
 ## Behaviour to know before changing it
 
-- **Age gate**: once per session, never in the theme editor. The Christmas popup opens
+- **Age gate**: once per session, never in the theme editor. The collection popup opens
   only after it is accepted; `?xmas_popup=1` forces the popup.
-- **Christmas popup**: `xmas_popup_link` also drives the floating Shop now button.
-  The headline is baked into `assets/christmas-popup.jpg` (1200x1600).
+- **Collection popup**: was the Christmas popup until 29 Dec 2026, so its file, classes and
+  settings are still called `xmas`. `xmas_popup_link` also drives the floating Shop now
+  button. The headline is baked into `assets/collection-popup.jpg` (1200x1600), so new
+  words mean a new picture, and the image description setting must match them.
+  `assets/christmas-popup.jpg` is unused and kept for next Christmas.
 - **Shop now and WhatsApp** share one corner; Shop now shows only while WhatsApp is
   off (it is). Neither appears on the cart page. Tests pin their z-index order.
 - **Cart**: the drawer re-renders by fetching `/cart` and grafting its markup, so
@@ -123,9 +126,3 @@ python3 tests/run.py          # adds Shopify theme check
   for later pages. Set `dunrobin:age-verified` and `dunrobin:xmas-popup-seen` to `true`
   in `sessionStorage` to skip the overlays.
 - The pre-commit hook is off in a fresh clone: `git config core.hooksPath .githooks`.
-
-## Open items (as of 29 Dec 2026; re-check before relying on them)
-
-- An unpublished theme called "TEST settings file - safe to delete" was made while
-  fixing the settings file (PR 51). It can only be deleted in the Shopify admin.
-- The Christmas popup is still enabled and needs turning off after the season.

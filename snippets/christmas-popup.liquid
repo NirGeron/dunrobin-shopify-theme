@@ -1,5 +1,7 @@
 {%- comment -%}
-  Christmas gift popup, shown once a visitor has got past the age gate.
+  Collection popup, shown once a visitor has got past the age gate. It began as
+  a Christmas popup, so the file, classes and settings are still called xmas:
+  renaming the settings would lose what is saved in them.
 
   The artwork is a finished 3:4 picture (1200 x 1600) with its headline baked
   in, so the popup is just that picture, a close button and one shop button.
@@ -45,7 +47,7 @@
       {%- else -%}
         <img
           class="xmas-popup__image"
-          src="{{ 'christmas-popup.jpg' | asset_url }}"
+          src="{{ 'collection-popup.jpg' | asset_url }}"
           alt="{{ popup_alt | escape }}"
           width="1200"
           height="1600"
@@ -55,7 +57,7 @@
 
     <div class="xmas-popup__footer">
       <a class="button xmas-popup__cta" href="{{ popup_link }}">
-        {{ settings.xmas_popup_cta | default: 'Shop the gifts' }}
+        {{ settings.xmas_popup_cta | default: 'Shop the collection' }}
       </a>
     </div>
   </div>

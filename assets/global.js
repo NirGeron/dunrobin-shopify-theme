@@ -262,7 +262,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     Christmas popup
+     Collection popup (began as a Christmas one, hence the xmas names)
      --------------------------------------------------------------------- */
   function initXmasPopup() {
     var popup = document.getElementById('XmasPopup');
